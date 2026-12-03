@@ -268,5 +268,19 @@
     ],
     "selectable": true,
     "private": false
+  },
+  {
+    "id": "wallpaper",
+    "name": "壁纸与桌面组件",
+    "group": "tools",
+    "description": "壁纸库、触底 Dock、全部应用与系统托盘",
+    "project": "src/Modules/Wallpaper/Desktop/Seein.Desktop.Wallpaper.csproj",
+    "desktopAssembly": "Seein.Desktop.Wallpaper.dll",
+    "desktopType": "Seein.Tray.WallpaperDesktop",
+    "serviceAssembly": null,
+    "serviceType": null,
+    "dependencies": [],
+    "selectable": true,
+    "private": false
   }
 ]

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {applicationDropZone} from '../src/dragMotion.js';
+import {insertBeside,normalizeFolders,groupApplications,removeFromFolder} from '../src/layout.mjs';
+const rect={left:100,top:60,width:120,height:104,iconCenterY:37,iconSize:57};
+test('central icon area groups; left and right strips insert separately',()=>{assert.equal(applicationDropZone(rect,160,97),'merge');assert.equal(applicationDropZone(rect,134,97),'merge');assert.equal(applicationDropZone(rect,130,97),'before');assert.equal(applicationDropZone(rect,190,97),'after');assert.equal(applicationDropZone(rect,160,145),'after');});
+test('drop areas follow scrolling and folders cannot be nested',()=>{assert.equal(applicationDropZone(rect,160,47,50),'merge');assert.equal(applicationDropZone(rect,155,97,0,false),'before');});
+test('insertion is relative to the target side, including neighbouring apps',()=>{const a=['a','b','c','d'];assert.deepEqual(insertBeside(a,'a','b','before'),a);assert.deepEqual(insertBeside(a,'a','b','after'),['b','a','c','d']);assert.deepEqual(insertBeside(a,'d','b','before'),['a','d','b','c']);assert.deepEqual(insertBeside(a,'d','b','after'),['a','b','d','c']);assert.deepEqual(a,['a','b','c','d']);});
+test('only committing a merge changes folders; initial arrays stay untouched',()=>{const order=['a','b','c'],folders=[];const result=groupApplications(folders,order,'a','b','folder-1');assert.deepEqual(folders,[]);assert.deepEqual(order,['a','b','c']);assert.deepEqual(result.folders[0].items,['b','a']);});
+test('a singleton expands in the original folder slot without losing the moved-out app',()=>{const folders=[{id:'folder-1',name:'test',items:['a','b']}];const r=normalizeFolders(removeFromFolder(folders,'folder-1','a'),['x','folder-1','y'],['a','b','x','y']);assert.deepEqual(r.folders,[]);assert.deepEqual(r.appOrder,['x','b','y']);});
+test('removing a visible member also expands a folder; valid pairs remain intact',()=>{const f=[{id:'folder-1',items:['a','b']},{id:'folder-2',items:['c','d']}];const r=normalizeFolders(f,['folder-1','x','folder-2'],['b','c','d','x']);assert.deepEqual(r.folders,[{id:'folder-2',items:['c','d']}]);assert.deepEqual(r.appOrder,['b','x','folder-2']);});

@@ -142,3 +142,11 @@ SEEIN 自有代码采用 [GPL-3.0-only](LICENSE)，第三方作品保持自身�
 ## English
 
 SEEIN is a Chinese-language Windows x64 dashboard and energy calendar. Install Core, then select optional features in the built-in plugin center. Version 2.2 offers fourteen independent choices with signed GitHub downloads, shared dependencies and transactional installation. Modified Snow Shot and Pane components and dsh-pet/OpenRGB integrations retain upstream attribution, licenses and corresponding source. Hardware support and acceptance limits are documented separately.
+
+## 壁纸与桌面组件（新插件预览）
+
+新增触底 Dock、窗口预览、全部应用/文件夹、系统托盘与壁纸库。详见[功能、安装与当前验收边界](docs/plugins/wallpaper.md)。
+
+![Dock](docs/images/wallpaper/dock.png)
+
+![全部应用](docs/images/wallpaper/apps.png)

@@ -60,3 +60,6 @@ SEEIN 实现界面、会话、队列及音视频协调，不附带 OBS、另一�
 主题内修改后的 Rajdhani/RX78 Readout 字体采用 SIL OFL 1.1，保留原许可、改名和子集修改说明。桌宠随上游附带的字体按其原有声明处理，不标为 SEEIN 自制字体。
 
 AstrBot、SnowLuma、QQ、大肥鱼工作台和模型/语音服务是用户另行安装或选择的外部服务，不包含在插件程序中，仍适用各服务自身许可及条款。SEEIN 包不带任何账号、授权、密钥、剪贴板或个人配置。
+
+## Wallpaper plugin
+React, React DOM and Fluent UI Icons are MIT licensed; notices accompany the payload. WebView2 SDK notices accompany the payload. Wallpaper Engine and its Workshop content are user-installed external dependencies and are not redistributed. Steam icon is used solely to identify the installed Steam application; Steam trademarks belong to Valve. The bundled abstract gradient background was authored for SEEIN. No third-party wallpaper fonts are bundled.
