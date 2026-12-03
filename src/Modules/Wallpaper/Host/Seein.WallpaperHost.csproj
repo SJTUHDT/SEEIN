@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>seewall</AssemblyName><AssemblyTitle>seewall · SEEIN 壁纸</AssemblyTitle>
+    <ApplicationIcon>../../../Seein.Tray/Assets/seein.ico</ApplicationIcon>
+    <ApplicationManifest>../../../../tools/wallpaper-preview/Host/app.manifest</ApplicationManifest>
+    <DefineConstants>$(DefineConstants);SEEIN_WALLPAPER_PRODUCTION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" /><Using Remove="System.Drawing" />
+    <Compile Include="../../../../tools/wallpaper-preview/Host/*.cs" Exclude="../../../../tools/wallpaper-preview/Host/SelfCheck.cs" Link="Host/%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+  </ItemGroup>
+</Project>

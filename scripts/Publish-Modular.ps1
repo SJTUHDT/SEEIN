@@ -45,6 +45,7 @@ foreach($module in $definitions){
     $moduleRoot=Join-Path $stage ('Plugins/'+$module.Id)
     $source=if([IO.Path]::IsPathFullyQualified($module.Project)){$module.Project}else{Join-Path $project $module.Project}
     Publish $source $moduleRoot
+    if($module.Id -eq 'wallpaper'){ & (Join-Path $PSScriptRoot 'Prepare-WallpaperPayload.ps1') -Destination $moduleRoot }
     if($module.Id -eq 'companion-pet'){
         $pet=Join-Path $work 'PetHost';Publish (Join-Path $project 'src/Seein.PetHost/Seein.PetHost.csproj') $pet
         MergeBase $pet $moduleRoot

@@ -17,3 +17,9 @@ artifacts/
 *.pfx
 *.pem
 !**/public-*.pem
+
+node_modules/
+**/ui/dist/
+*.obj
+*.lib
+*.exp

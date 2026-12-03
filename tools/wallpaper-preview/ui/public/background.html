@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="UTF-8"><title>SEEIN Background</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;pointer-events:none}#image{position:fixed;inset:0;background-position:center;background-repeat:no-repeat}</style></head><body><div id="image"></div><script src="./bridge-config.js"></script><script>
+// Background-only page; desktop interactions belong to the SEEIN native overlay.
+const bridge=window.__SEEIN_BRIDGE__, image=document.getElementById('image');let previous='';
+async function update(){try{if(!bridge)return;const response=await fetch(bridge.origin+'api/state?token='+bridge.token);if(!response.ok)return;const state=await response.json(),bg=state.background,o=bg.options||{},key=JSON.stringify(bg);if(key===previous||bg.kind!=='image')return;previous=key;
+document.body.style.backgroundColor=o.schemeColor||'#000000';
+image.style.backgroundImage='url("'+(bg.id==='default'?bridge.origin+'assets/background.jpg':bridge.origin+'api/wallpapers/asset?token='+bridge.token+'&id='+encodeURIComponent(bg.id)+'&role=media')+'")';
+image.style.backgroundSize=['cover','auto','100% 100%','contain'][o.alignment||0];image.style.transform=o.flip?'scaleX(-1)':'';
+image.style.filter=[o.colorEnabled?'brightness('+((o.brightness??50)/50)+') contrast('+((o.contrast??50)/50)+') saturate('+((o.saturation??50)/50)+') hue-rotate('+(((o.hue??50)-50)*3.6)+'deg)':'',({grayscale:'grayscale(1)',warm:'sepia(.3) saturate(1.1)',cool:'sepia(.15) hue-rotate(165deg)'})[o.filter]||''].filter(Boolean).join(' ');
+}catch{}finally{setTimeout(update,1000)}}update();
+</script></body></html>
